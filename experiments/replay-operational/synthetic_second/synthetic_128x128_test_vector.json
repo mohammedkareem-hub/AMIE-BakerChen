@@ -1,0 +1,21 @@
+{
+  "columns": 8,
+  "expected_hashes": {
+    "amie_ciphertext_sha256": "4851315f7593466ea096fb52d7f6a2d88a6abf669f29c3e6b0f420432d6ad49d",
+    "amie_metadata_canonical_json_sha256": "db3473b3ba3a79f1f094ac39a2f1e384590a2f65746624a22b4368563fd27a1c",
+    "dicom_context_canonical_json_sha256": "02c2f2c1879d40292c847743ae7714532116c2709721b5ee86b572cc2fe5c18a",
+    "dicom_prefix_sha256": "5bfbcb6a43f2ba062b1b5c0a0840144b5c57e032a2efd59e9263c92ee8a435b0",
+    "dicom_suffix_sha256": "d22f7bd8a640d9acbc9c662f7c41377081ea06d6742a9c3755e9f3bf1e51244e",
+    "original_dicom_sha256": "9c7f4fafc322cf9a9fd6f1d613e308193b2c8a6e7060ca81240dc01b3491b2b6",
+    "recovered_dicom_sha256": "9c7f4fafc322cf9a9fd6f1d613e308193b2c8a6e7060ca81240dc01b3491b2b6",
+    "serialized_package_sha256": "6061a66929f3225f4334d61dcca3da390e6017e9e86bc7d12c5e47c345711b49"
+  },
+  "expected_tags": {
+    "amie_inner_hmac_sha256_hex": "23d0638452c6b9cec82ebd60f8fa114d9dacc75214dcf42202bc8dba37909623",
+    "dicom_outer_hmac_sha256_hex": "c4d5617ef579508f99b9dbc255a8b402314c3a570854cbbbe3fd333a06f46b9e"
+  },
+  "rows": 8,
+  "synthetic_only": true,
+  "validation_master_key_hex": "efce4ad3567b93a582adf655d39afb840deee7c42cf372f58ef4933d8cc5b76a",
+  "validation_session_nonce_hex": "c430f03aa7092af47ed8037ead7e2718"
+}

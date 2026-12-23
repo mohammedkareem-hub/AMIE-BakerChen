@@ -1,0 +1,9 @@
+# Proposed CI environment, matching available Linux NumPy and pydicom from Windows reports.
+# Direct dependencies pinned; transitive resolution is not yet a lock file.
+numpy==2.3.5
+pydicom==3.0.2
+mpmath==1.3.0
+Pillow==12.3.0
+matplotlib==3.10.8
+# Matched AEAD experiment dependency; verify resolution in the target CI environment.
+cryptography==50.0.0

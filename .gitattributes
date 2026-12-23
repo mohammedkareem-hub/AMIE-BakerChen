@@ -1,0 +1,2 @@
+# Preserve bytes of frozen sources and fixtures across operating systems.
+* -text

@@ -1,0 +1,34 @@
+package main
+import ("encoding/json";"os";"testing";"fmt")
+var traceHook func([]q64Vec,[]q64Vec,q64Output,[]byte)
+type r14Trace struct {
+  Corrected [][4]string `json:"all_corrected_q64"`
+  Predictor [][4]string `json:"all_predictor_q64"`
+  Canonical [2]string `json:"canonical_ascii"`
+  Seed string `json:"seed_hex"`
+}
+func r14Strings(v []q64Vec) [][4]string {
+  a:=make([][4]string,len(v))
+  for i,s:=range v {for j,x:=range s {a[i][j]=x.String()}}
+  return a
+}
+func TestR14Trace(t *testing.T) {
+  table,e:=loadQ64();if e!=nil {t.Fatal(e)}
+  b,e:=os.ReadFile(os.Getenv("R14_REQUESTS"));if e!=nil {t.Fatal(e)}
+  var req []q64Case;if e=json.Unmarshal(b,&req);e!=nil {t.Fatal(e)}
+  out:=[]r14Trace{}
+  traceHook=func(c,p []q64Vec,o q64Output,s []byte) {
+    out=append(out,r14Trace{r14Strings(c),r14Strings(p),o.Canonical,q64Hx(s)})
+  }
+  defer func(){traceHook=nil}()
+  for _,c:=range req {q64Run(c,table)}
+  for _,v:=range [][3]int64{{1,2,0},{3,2,2},{5,2,2},{7,2,4},{-1,2,0},{-3,2,-2},{-5,2,-2},{-7,2,-4},{2,3,1},{-2,3,-1}} {
+    if q64Rd(q64Z(v[0]),q64Z(v[1])).Int64()!=v[2] {t.Fatal("rounding mismatch",v)}
+  }
+  v:=int64(1)<<54
+  if q64Canon(q64Vec{q64Z(v),q64Z(3*v),q64Z(-v),q64Z(-3*v)})!="ChenState-Q64-ABM102-candidate-v1|0.000976562|0.002929688|-0.000976562|-0.002929688" {t.Fatal("canonical tie")}
+  if q64Canon(q64Vec{q64Z(1),q64Z(-1),q64Z(0),q64Z(0)})!="ChenState-Q64-ABM102-candidate-v1|0.000000000|0.000000000|0.000000000|0.000000000" {t.Fatal("canonical zero")}
+  for _,n:=range []int{0,32,63,65} {if _,e:=chenStream(n,chenParams{},nil);e==nil {t.Fatal(fmt.Sprintf("accepted length %d",n))}}
+  b,e=json.Marshal(out);if e!=nil {t.Fatal(e)}
+  if e=os.WriteFile(os.Getenv("R14_OUTPUT"),b,0600);e!=nil {t.Fatal(e)}
+}

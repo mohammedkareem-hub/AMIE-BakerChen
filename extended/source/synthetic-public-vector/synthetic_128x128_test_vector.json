@@ -1,0 +1,49 @@
+{
+  "algorithm_version": "AMIE-BakerChen-Q64-v3",
+  "expected_ciphertext_shape": [
+    128,
+    256
+  ],
+  "expected_dicom_suffix_length": 30,
+  "expected_hashes": {
+    "amie_ciphertext_sha256": "e000645e7566a2c047c9a38fae3cee4a671fdde0c12050d1f60bab1d3b296560",
+    "amie_metadata_canonical_json_sha256": "d394e37040c4aa986b2a379c5e956a290f45d3642ce5d172849947809102e7fc",
+    "dicom_context_canonical_json_sha256": "aedafc6ace85137bdb35b75843ef47d7813fb062c4b408c01b66bd705c0d7577",
+    "dicom_prefix_sha256": "0499f7b0c6bf7a2d3eb84d771e3f1636cb9564ba950b760d0edb3a471ceaf2cc",
+    "dicom_suffix_sha256": "d22f7bd8a640d9acbc9c662f7c41377081ea06d6742a9c3755e9f3bf1e51244e",
+    "original_dicom_sha256": "ee548d56fcea1114f4443b5307d22bc718b9e17caa5691aaac141bfd3ec59ca1",
+    "recovered_dicom_sha256": "ee548d56fcea1114f4443b5307d22bc718b9e17caa5691aaac141bfd3ec59ca1",
+    "serialized_package_sha256": "2232e991bae2457d592da9eb9346519a3c740c4b448c2e794d8a34ba4c6df1fb"
+  },
+  "expected_tags": {
+    "amie_inner_hmac_sha256_hex": "cd37b9614584a50bc01fb60fdfaaa912b403d987e24adbc64c45a27b75264f74",
+    "dicom_outer_hmac_sha256_hex": "2248d9034c5cf25af07098c2a23cfc532efec56f23c7c5d3349a011ee790598a"
+  },
+  "production_nonce_rule": "Fresh, never-reused 128-bit session nonce required",
+  "profile": "AMIE-Native-DICOM-Q64-v1",
+  "purpose": "Entirely fabricated reproducibility fixture. NEVER clinical input. Key and nonce are PUBLIC TEST MATERIAL.",
+  "receiver_pass_condition": "Go verifies two HMAC tags, recovers DICOM with original_dicom_sha256, and outputs native_dicom_decrypted=true.",
+  "representation": "128x128, single-frame 16-bit allocated/12-bit stored unsigned MONOCHROME2",
+  "serialization": {
+    "ciphertext_encoding": "uint8 row-major C-order bytes",
+    "field_count": 7,
+    "field_count_encoding": "uint16 big-endian",
+    "field_framing": "uint16_be(label_length) || label || uint64_be(payload_length) || payload",
+    "field_order": [
+      "dicom-prefix",
+      "dicom-suffix",
+      "dicom-context",
+      "amie-metadata",
+      "amie-ciphertext",
+      "amie-inner-tag",
+      "dicom-outer-tag"
+    ],
+    "json_canonicalization": "UTF-8 JSON; sort_keys=True; separators=(',', ':'); ensure_ascii=True",
+    "magic_hex": "414d49452d4e41544956452d4449434f4d2d5041434b4147450002"
+  },
+  "synthetic_only": true,
+  "test_vector_version": "AMIE-Native-DICOM-Interop-Vector-Q64-v3",
+  "validation_key_is_public_test_vector_only": true,
+  "validation_master_key_hex": "5a875f530bdca9245953f4c1ceff38108714651501d98b3cdf4a6134f5babfb2",
+  "validation_session_nonce_hex": "cd1c8a38a3411dfcc8768cd8da2800ea"
+}

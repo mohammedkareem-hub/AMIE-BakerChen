@@ -1,0 +1,51 @@
+# AMIE-BakerChen
+
+An Authenticated Medical Image Encryption Framework with Parallel Baker Block Diffusion and Fractional-Order 4D Chen Dynamics
+
+AMIE-BakerChen is a research implementation combining HKDF-SHA256 key separation, deterministic Q64 fractional-order four-dimensional Chen state generation, SHAKE-256-driven Fisher–Yates permutation, parallel Baker block processing with cumulative feedback, plaintext-sensitive bidirectional diffusion, and HMAC-SHA256 authentication. The native-DICOM profile supports reversible Pixel Data protection and a separate authenticated envelope. An independent Go receiver and a persistent SQLite replay wrapper are included.
+
+**Private research release candidate. Not published, not cleared for public distribution or clinical use.** Proposed release tag: `v2.0.0`. The tested protocol identifier is `AMIE-BakerChen-Q64-v3`; the native profile is `AMIE-Native-DICOM-Q64-v1`. The earlier CFP9 wire format is incompatible. Historical filenames and literal seed-domain identifiers remain unchanged to preserve interoperability.
+
+## Start here
+
+- [Protocol specification](specification/AMIE_Q64_v3_Protocol_Specification.md): exact arithmetic, coefficient table, key separation, serialization, authentication and validation.
+- [Reproduction guide](docs/REPRODUCIBILITY.md): environment, clean inventory verification, synthetic checks and experiment boundaries.
+- [Evidence map](docs/RESEARCH_EVIDENCE.md): historical results and the corresponding experiment paths, including limitations and manuscript section mapping.
+- [Experiment harnesses](experiments/README.md): synthetic and authorized medical workflows.
+- [Security scope](docs/SECURITY_SCOPE.md): confidentiality boundary, nonce policy, replay semantics and limits.
+- [Publication gate](PUBLICATION_GATE.md): pending approval, testing and release checks.
+
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| `receiver/` | Frozen Python core, native envelope, independent Go receiver, replay wrapper and public synthetic fixtures |
+| `specification/` | Normative protocol description, coefficient table and independent verification |
+| `extended/`, `synthetic_numerics/` | Multi-vector interoperability and numerical validation |
+| `performance/`, `baselines/` | Performance and controlled baseline comparison harnesses |
+| `experiments/` | Matched AEAD, factorial ablation, synthetic security, confidentiality boundary, operational replay and final statistics |
+| `table_tools/` | Historical evidence verification utilities (private reports required) |
+| `.github/workflows/` | Proposed hosted synthetic workflow; not yet executed on this integrated candidate |
+
+Repeated source snapshots are intentional to preserve tested layouts and source hashes. They are not independent algorithm versions. No medical source files, medical-image figures, medical ciphertext, private selection manifests or historical per-image medical reports are included.
+
+## Synthetic validation
+
+Use a separate working copy and a virtual environment outside the repository. With Python and Go available:
+
+```sh
+python verify_upload_inventory.py
+python -m pip install -r requirements-synthetic.txt
+python verify_release.py
+python run_synthetic_checks.py --out runs/local
+```
+
+Use a fresh output directory. `--full-security` adds the synthetic mutation/replay campaign. The expanded experiment harnesses require additional checks. Do not enable the layout shim for real-parser validation. Direct dependency pins are proposed, not a resolved lock; CI results remain pending. Read the reproduction guide before staging or publishing.
+
+## Scientific limitations
+
+Only native Pixel Data is encrypted; the preserved DICOM container and public technical context are authenticated but not confidential. Fixed keys/nonces and deliberate nonce reuse in experiments are research fixtures only. The study does not prove IND-CPA or IND-CCA security, an independent advantage from Chen or Baker processing, or clinical readiness. The matched AES-256-GCM reference achieved lower latency and storage overhead in the historical native-object benchmark.
+
+## Availability and citation
+
+The underlying MR and CT collections are hosted by TCIA; use authorized local access and comply with dataset terms. The exact private selection records and original report artifacts are required for full medical reproduction and are not included. The artifact currently supports inspection and synthetic validation, not turnkey independent reproduction of the medical dataset results. The final article citation, release URL and license will be added only after author/rights approval and an actual verified release. No DOI, license, public release or CI success is claimed here.
