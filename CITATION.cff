@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this research software, please cite it using these metadata and identify the exact release or commit used."
 title: "AMIE-BakerChen"
 type: software
+version: "2.0.1"
 authors:
   - family-names: Ahmed
     given-names: Mohammed Kareem

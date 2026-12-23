@@ -4,8 +4,9 @@ The MIT text in `LICENSE` applies only to original software and associated
 documentation for which the named copyright holders have authority to grant
 the license. It does not relicense third-party material or confer rights to
 medical datasets, published articles, figures, standards, external packages or
-services. Third-party material retains its applicable terms. The repository
-remains private while provenance and institutional rights are checked.
+services. Third-party material retains its applicable terms. The v2.0.0 release was made public before independent confirmation of
+provenance and institutional rights. Public visibility does not resolve
+these obligations. Restrict access pending confirmation.
 
 ## Research attribution
 
@@ -46,7 +47,7 @@ conditions. Medical files, medical ciphertext, medical hash manifests,
 and private per-image evidence are not distributed. Included DICOM fixtures
 are synthetic validation material, not patient scans. Figure rights and
 privacy require a separate review. Citation metadata does not claim an
-accepted article, DOI, or public release.
+accepted article or article DOI.
 
 ## Review status
 
@@ -54,6 +55,6 @@ A static scan of the candidate found no explicit third-party copyright or
 SPDX notices in the inspected text/code files. Absence of a notice is not
 proof of original authorship or permission. The authors' reported approval
 of MIT licensing for their original work does not settle university,
-funder, third-party or dataset rights. Confirm these before public release;
+funder, third-party or dataset rights. Resolve these before further public distribution;
 if any copied code exists, retain its notices and comply with its terms,
 or remove/replace it and revalidate.

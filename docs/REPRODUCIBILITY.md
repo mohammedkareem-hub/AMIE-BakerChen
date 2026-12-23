@@ -2,7 +2,7 @@
 
 ## Scope
 
-The Q64-v3 source snapshot is frozen. The proposed CI environment uses Python 3.13.5 and Go 1.23.2; `requirements-synthetic.txt` lists direct dependency pins. The historical Windows medical measurements were performed under a different documented environment (Python 3.14.6, Go 1.27.5 where used). Do not substitute synthetic timing results for the medical timings. Record actual versions and platform in every new report. The direct dependencies installed successfully in the rc.1 hosted run; transitive dependency resolution is not a complete lock file.
+The Q64-v3 source snapshot is frozen. The configured CI environment uses Python 3.13.5 and Go 1.23.2; `requirements-synthetic.txt` lists direct dependency pins. The historical Windows medical measurements were performed under a different documented environment (Python 3.14.6, Go 1.27.5 where used). Do not substitute synthetic timing results for the medical timings. Record actual versions and platform in every new report. The direct dependencies installed successfully in the rc.1 hosted run; transitive dependency resolution is not a complete lock file.
 
 ## Windows PowerShell: clean inventory
 
@@ -32,7 +32,7 @@ $Py = "$env:USERPROFILE\amie-q64-test-venv\Scripts\python.exe"
 
 The runner needs `go` on PATH. If dependency installation or any check fails, retain the exact error and report. Do not change protocol code or quietly replace dependencies; record any environment correction and revalidate it. Successful synthetic checks include real pydicom parsing only when the dependency is available and the layout shim is disabled. The optional `--allow-layout-shim` mode is a restricted layout diagnostic, not a real parser test. For a fresh output path use `runs/local-full` with `--full-security`. Review `R17_Report.json`, its `pass_` field, all per-test logs, and `real_pydicom` before interpreting success.
 
-The workflow `.github/workflows/q64-synthetic.yml` passed on Ubuntu 24.04, Windows and macOS 15 Intel at rc.1 (commit `618057431e749f8ec2880061f7517feaf792e844`, run `51381227191`). That run used real pydicom, without the layout shim. Later documentation/license changes require a new run before a new release is tagged. Hosted jobs are separate from local medical trials. The existing runner does not execute every expanded experiment in `experiments/`.
+The workflow `.github/workflows/q64-synthetic.yml` passed on Ubuntu 24.04, Windows and macOS 15 Intel at rc.1 (commit `618057431e749f8ec2880061f7517feaf792e844`, run `51381227191`). That run used real pydicom, without the layout shim. The v2.0.0 documentation/license commit `51c81dcd8c84c3cba82041d63a8dac5bb35e607e` subsequently passed all three jobs (workflow #4). Its detailed artifacts still require offline comparison. This documentation-only update requires fresh hosted CI before a new tag is adopted. Hosted jobs are separate from local medical trials. The existing runner does not execute every expanded experiment in `experiments/`.
 
 ## Additional synthetic experiment checks
 
@@ -42,7 +42,7 @@ Reports and logs from a full medical run must remain in controlled private stora
 
 ## Staging and release
 
-Do not push until the private-upload prerequisites in `PUBLICATION_GATE.md` are approved. Use only the untouched staging extraction. Before push, run the exact inventory and staged-blob checks; `.gitattributes` prevents text normalization of the frozen bytes. Do not force-add ignored files. No production key or clinical records may enter Git history. Record the final commit, workflow run IDs, actual environments, test scope and failures; create a tag and make the repository public only after the publication gate closes. Changing any file after checksum creation requires a reviewed new manifest and revalidation.
+Keep updates local until the applicable rights and privacy checks in `PUBLICATION_GATE.md` are resolved; restrict public access meanwhile. Use a verified clean staging tree and only reviewed changes. Before push, run the exact inventory and staged-blob checks; `.gitattributes` prevents text normalization of the frozen bytes. Do not force-add ignored files. No production key or clinical records may enter Git history. Record the final commit, workflow run IDs, actual environments, test scope and failures; create a tag and make the repository public only after the publication gate closes. Changing any file after checksum creation requires a reviewed new manifest and revalidation.
 
 ## Reproduction boundaries
 
