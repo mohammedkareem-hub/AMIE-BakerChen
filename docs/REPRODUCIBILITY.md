@@ -2,7 +2,7 @@
 
 ## Scope
 
-The Q64-v3 source snapshot is frozen. The proposed CI environment uses Python 3.13.5 and Go 1.23.2; `requirements-synthetic.txt` lists direct dependency pins. The historical Windows medical measurements were performed under a different documented environment (Python 3.14.6, Go 1.27.5 where used). Do not substitute synthetic timing results for the medical timings. Record actual versions and platform in every new report. Dependency availability and transitive resolution have not yet been verified for this integrated release.
+The Q64-v3 source snapshot is frozen. The proposed CI environment uses Python 3.13.5 and Go 1.23.2; `requirements-synthetic.txt` lists direct dependency pins. The historical Windows medical measurements were performed under a different documented environment (Python 3.14.6, Go 1.27.5 where used). Do not substitute synthetic timing results for the medical timings. Record actual versions and platform in every new report. The direct dependencies installed successfully in the rc.1 hosted run; transitive dependency resolution is not a complete lock file.
 
 ## Windows PowerShell: clean inventory
 
@@ -32,7 +32,7 @@ $Py = "$env:USERPROFILE\amie-q64-test-venv\Scripts\python.exe"
 
 The runner needs `go` on PATH. If dependency installation or any check fails, retain the exact error and report. Do not change protocol code or quietly replace dependencies; record any environment correction and revalidate it. Successful synthetic checks include real pydicom parsing only when the dependency is available and the layout shim is disabled. The optional `--allow-layout-shim` mode is a restricted layout diagnostic, not a real parser test. For a fresh output path use `runs/local-full` with `--full-security`. Review `R17_Report.json`, its `pass_` field, all per-test logs, and `real_pydicom` before interpreting success.
 
-The workflow `.github/workflows/q64-synthetic.yml` proposes Ubuntu, Windows and macOS jobs; it has not run against this integrated tree. Hosted jobs are separate from local medical trials. The existing runner does not execute every expanded experiment in `experiments/`.
+The workflow `.github/workflows/q64-synthetic.yml` passed on Ubuntu 24.04, Windows and macOS 15 Intel at rc.1 (commit `618057431e749f8ec2880061f7517feaf792e844`, run `51381227191`). That run used real pydicom, without the layout shim. Later documentation/license changes require a new run before a new release is tagged. Hosted jobs are separate from local medical trials. The existing runner does not execute every expanded experiment in `experiments/`.
 
 ## Additional synthetic experiment checks
 

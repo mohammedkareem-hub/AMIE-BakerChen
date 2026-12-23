@@ -26,11 +26,11 @@ The factorial analysis separates Chen, Baker permutation, block feedback, global
 
 ## Evidence provenance and gaps
 
-- `extended/Linux_R14_Report.json` is a historical synthetic report, not a result from this release. It records `synthetic_layout_shim: true`, so it does not verify real DICOM parsing on Linux. macOS results for the revised integrated profile are not established.
+- `extended/Linux_R14_Report.json` is a historical synthetic report, not a result from this release. It records `synthetic_layout_shim: true`, so it does not verify real DICOM parsing on Linux. Separate hosted rc.1 results established synthetic interoperability on macOS 15 Intel as well as Windows and Ubuntu 24.04 using real pydicom.
 - The normative coefficient table and protocol vectors are included; their exact public byte encodings are independent of private medical selection records.
 - Full factorial medical reruns require a private digest file; externalizing the digest changed the runner hash, not the frozen cryptographic source. Historical report verification requires the original private harness.
 - The full R2-6 novelty assessment, final figure-generation audit and historical private evidence are not included. The figures used in the manuscript require separate rights/privacy review. Do not claim this archive alone reproduces all figures or all tables.
 - Bootstrap intervals in the matched and factorial experiments are image-level exploratory summaries without patient clustering; factorial intervals are not multiplicity-adjusted. Synthetic classifier results address only the tested challenge distribution.
-- Hosted CI, current dependency resolution, full medical reruns of this integrated candidate, and distribution permissions remain open.
+- Hosted rc.1 CI (run `51381227191`, commit `618057431e749f8ec2880061f7517feaf792e844`) passed 11/11 groups per platform; the offline artifact comparison matched 265 Q64 cases, six synthetic packages and 42 seed traces. New documentation/license changes require a fresh CI run. Transitive dependency locking, full medical reruns of the integrated candidate and distribution permissions remain open.
 
 See the protocol specification, experiment README and publication gate for exact test commands and limits.

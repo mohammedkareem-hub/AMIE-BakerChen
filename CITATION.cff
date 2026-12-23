@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite it using these metadata and identify the exact release or commit used."
+title: "AMIE-BakerChen"
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Mohammed Kareem
+    affiliation: "Mustansiriyah University"
+  - family-names: Albahrani
+    given-names: Ekhlas Abbas
+    affiliation: "Mustansiriyah University"
+repository-code: "https://github.com/mohammedkareem-hub/AMIE-BakerChen"
