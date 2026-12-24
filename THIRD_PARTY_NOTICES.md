@@ -4,9 +4,7 @@ The MIT text in `LICENSE` applies only to original software and associated
 documentation for which the named copyright holders have authority to grant
 the license. It does not relicense third-party material or confer rights to
 medical datasets, published articles, figures, standards, external packages or
-services. Third-party material retains its applicable terms. The v2.0.0 release was made public before independent confirmation of
-provenance and institutional rights. Public visibility does not resolve
-these obligations. Restrict access pending confirmation.
+services. Third-party material retains its applicable terms. The project authors confirm original development of the distributed code and report no institutional or funding restrictions on its release. This is an author declaration, not an independent legal opinion.
 
 ## Research attribution
 
@@ -26,8 +24,7 @@ authors' original software or publications:
 
 The baseline implementations are described in the research records as
 independent controlled reconstructions, not author-identical source code.
-They and the handwritten Go SHAKE256 implementation require provenance
-confirmation before public redistribution. No third-party code ownership
+The authors confirm that these reconstructions and the handwritten Go SHAKE256 implementation were developed within the project, rather than copied from unlicensed external code. No third-party code ownership
 or author endorsement is inferred from a citation.
 
 ## External runtime dependencies
@@ -53,8 +50,4 @@ accepted article or article DOI.
 
 A static scan of the candidate found no explicit third-party copyright or
 SPDX notices in the inspected text/code files. Absence of a notice is not
-proof of original authorship or permission. The authors' reported approval
-of MIT licensing for their original work does not settle university,
-funder, third-party or dataset rights. Resolve these before further public distribution;
-if any copied code exists, retain its notices and comply with its terms,
-or remove/replace it and revalidate.
+proof of original authorship or permission. The authors confirm the licensing and provenance of their original work. Dataset rights and third-party dependency terms remain separate. For future changes, if external code is incorporated, retain required notices and comply with its terms, or remove/replace it and revalidate.

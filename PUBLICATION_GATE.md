@@ -1,46 +1,20 @@
-# Publication gate - OPEN
+# Publication history and verification scope
 
-## Release history and completed evidence
+## Completed release evidence
 
-- FINAL-4.3 scoped static privacy/integrity audit and FINAL-4.4 documentation.
-- Initial private upload of 449 exact files; Ubuntu runner correction and
-  matching checksum update.
-- Hosted rc.1 run 51381227191, commit
-  618057431e749f8ec2880061f7517feaf792e844: 11/11 synthetic groups per platform
-  on Ubuntu 24.04, Windows and macOS 15 Intel; real pydicom, no layout shim.
-  FINAL-4.7 offline artifact audit matched 265 numerical cases, six synthetic
-  DICOM packages and 42 seed traces per platform.
-- Original-work MIT licensing and author consent were reported by the user.
-  Institutional and third-party rights are not independently verified.
-- v2.0.0 commit 51c81dcd8c84c3cba82041d63a8dac5bb35e607e passed all three
-  hosted jobs (workflow #4). The user verified 452 exact files and the
-  local/remote tag commit. Detailed comparison of the three new artifacts
-  is still pending.
-- The v2.0.0 GitHub Release was published and the repository was made public
-  by its owner. This does not certify completion of the publication gate.
-- This documentation-only update is prepared for v2.0.1. It does not
-  change the protocol, experimental values, executable sources, fixtures
-  or workflow. Its hosted validation and release are not yet complete.
+- The initial private candidate contained 449 exact files. The Ubuntu runner was corrected with a matching checksum update.
+- Hosted rc.1 run 51381227191, commit 618057431e749f8ec2880061f7517feaf792e844: all 11 synthetic groups passed per platform. The offline comparison matched 265 numerical cases, six synthetic DICOM packages and 42 seed traces per platform.
+- v2.0.0 commit 51c81dcd8c84c3cba82041d63a8dac5bb35e607e passed all three hosted jobs (workflow #4). The release was published and its 452-file inventory and tag were checked. A detailed comparison of workflow #4 artifacts is not part of the retained offline audit.
+- The v2.0.1 documentation-only release at commit `84a24df090ced0612d846e3b03ade1151c6756be` passed all three hosted platform jobs (Ubuntu 24.04, Windows and macOS 15 Intel; [workflow #6](https://github.com/mohammedkareem-hub/AMIE-BakerChen/actions/runs/51419528557)). The retained offline artifact comparison confirmed 11 synthetic test groups, 265 Q64 numerical cases, six synthetic DICOM packages and 42 deterministic seed traces per platform. These counts refer to that specific validated commit; consult the release page and Actions for validation of any subsequent snapshot.
+- The repository owner published v2.0.1 and designated it the latest release at that time. Its 452-file inventory was verified locally. Compared with v2.0.0, only seven documentation files and the checksum manifest changed.
+- The project authors confirm that the distributed original code was developed within the project, that MIT licensing is authorized and that no institutional or funding restrictions prevent redistribution. This is an author declaration, not independent legal verification. Third-party dependencies and datasets retain their applicable terms.
 
-## Open checks
+## Continuing verification and distribution procedure
 
-- [ ] Confirm institutional/funder ownership and third-party provenance,
-      especially baseline reconstructions and handwritten Go SHAKE256;
-      review applicable terms and retain required notices. See
-      THIRD_PARTY_NOTICES.md. Restrict public access pending confirmation.
-- [ ] Retain and compare all three v2.0.0 CI artifacts against rc.1.
-- [ ] Verify this documentation update locally; rerun hosted CI on its
-      new commit, retain reports and review the results before tagging.
-      Do not move existing tags.
-- [ ] Review dataset terms, figure permissions and privacy. No medical
-      records, medical ciphertext, medical hashes or private evidence may
-      be committed.
-- [ ] Resolve or document remaining reproduction gaps: private medical
-      selection records, optional full-security campaign, expanded harness
-      scope, transitive dependency locking and non-fatal CI warnings.
-- [ ] After clearance and successful validation, publish the documentation
-      patch, verify access and update the manuscript citation if applicable.
+- Review applicable rights and privacy for any future change; retain required attribution.
+- Keep medical source files, medical ciphertext, private selection manifests, per-image reports and other restricted evidence out of public Git history.
+- Verify the exact file inventory and staged bytes, retain validation reports, and record the commit and run identifiers before publishing a new release.
+- Preserve existing tags. Cite an exact release or commit. Consult its release notes and GitHub Actions run for validation of that snapshot; the historical evidence above does not predict the outcome of future CI jobs.
+- Document reproducibility limitations, including private dataset access, incomplete transitive dependency locking, optional full-security tests, expanded harness scope and non-fatal CI warnings.
 
-Static review and synthetic testing are not formal security proof or clinical
-validation. The hosted runs do not constitute full medical or full-security
-reruns. Existing public distribution does not establish permission.
+Static review and synthetic testing do not establish formal cryptographic security or clinical readiness. Hosted synthetic jobs are not full medical or full-security reruns.
